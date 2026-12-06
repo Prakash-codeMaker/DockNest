@@ -289,6 +289,12 @@ test('catalogue message prefills What happened from the constants, for every bui
 });
 test('job errors stored before the sites -> apps rename still map through the catalogue', async () => {
   const legacy = 'This site was removed from active sites.';
+  const legacyRemoval = 'Finish the active job or resolve recovery before removing this site.';
+  assert.ok(!(await sourceText()).includes(legacyRemoval), 'legacy removal wording is no longer emitted');
+  assert.equal(catalogued(legacyRemoval), legacyRemoval);
+  assert.equal(whatHappened(legacyRemoval, EXPLAIN.generic), EXPLAIN.generic + ' ' + legacyRemoval);
+  assert.equal(whatHappenedOk(EXPLAIN.generic + ' ' + legacyRemoval), true);
+  assert.equal(catalogued('Finish the active job or resolve recovery before removing this app.'), 'Finish the active job or resolve recovery before removing this app.');
   assert.ok(!(await sourceText()).includes(legacy), 'legacy wording is no longer emitted');
   assert.equal(catalogued(legacy), legacy); assert.equal(whatHappened(legacy, EXPLAIN.generic), EXPLAIN.generic + ' ' + legacy);
   assert.equal(whatHappenedOk(EXPLAIN.generic + ' ' + legacy), true); assert.equal(whatHappenedOk(legacy), true);
