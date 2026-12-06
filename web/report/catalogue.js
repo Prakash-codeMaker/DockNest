@@ -5,6 +5,7 @@ const LEGACY=Object.freeze([
  "Site already has active work",
  "Site already has an active job or unresolved recovery",
  "This site was removed from active sites.",
+ "Finish the active job or resolve recovery before removing this site.",
  "A DockNest backup is already queued or running.",
  "DockNest backup requires the selected SFTP destination",
  "No successful DockNest backup is available yet.",
